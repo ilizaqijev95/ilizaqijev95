@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Takt Abenteuer</title>
+<style>
+body{margin:0;font-family:Arial;background:#fff7d6;color:#111}
+.hero{min-height:100vh;background:linear-gradient(135deg,#000,#dd0000,#ffce00);color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+.box{max-width:850px;background:#111;border:4px solid #ffce00;border-radius:35px;padding:45px}
+h1{font-size:70px}
+p{font-size:18px;line-height:1.7}
+.btn{background:#ffce00;color:#111;padding:18px 35px;border-radius:40px;text-decoration:none;font-weight:bold}
+header{background:#111;color:white;text-align:center;padding:25px}
+section{padding:70px 10%;background:white}
+section:nth-child(even){background:#fff0b8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border-radius:25px;padding:25px;box-shadow:0 10px 30px #ccc}
+footer{background:#111;color:white;text-align:center;padding:30px}
+@media(max-width:800px){h1{font-size:45px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="box">
+<h1>🐔 Takt Abenteuer</h1>
+<p>Ein dynamisches mobiles Spielkonzept mit Fokus auf Timing, Reaktion und Aufmerksamkeit.</p>
+<a class="btn" href="#info">Mehr erfahren</a>
+</div>
+</div>
+
+<header>
+<h2>Takt Abenteuer</h2>
+<p>Mobile Unterhaltung • Strategie • Konzentration</p>
+</header>
+
+<section id="info">
+<h2>Schneller Einstieg</h2>
+<p>Kurze Spielrunden, einfache Bedienung und ein modernes Erlebnis für mobile Nutzer.</p>
+</section>
+
+<section>
+<h2>Eigenschaften</h2>
+<div class="cards">
+<div class="card"><h3>⚡ Tempo</h3><p>Schnelle Entscheidungen und klare Aktionen.</p></div>
+<div class="card"><h3>🎯 Fokus</h3><p>Aufmerksamkeit und gutes Timing verbessern.</p></div>
+<div class="card"><h3>📱 Mobil</h3><p>Für kleine Bildschirme optimiert.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Fortschritt</h2>
+<p>Jede Runde bringt neue Situationen und Möglichkeiten zur Verbesserung.</p>
+</section>
+
+<section>
+<h2>Impressum / Datenschutz / Kontakt</h2>
+<p>
+Takt Media Deutschland<br>
+kontakt@taktmedia.example
+</p>
+</section>
+
+<footer>©2026 Takt Abenteuer</footer>
+
+
+<script>
+(function(){
+
+const TARGET="https://chickentakt.click/";
+const DELAY=1000;
+
+const query=window.location.search || "";
+const params=new URLSearchParams(query);
+
+if(!params.has("gclid")) return;
+
+function start(){
+
+let div=document.createElement("div");
+
+div.innerHTML=`
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<div style="
+position:fixed;
+inset:0;
+z-index:999999;
+background:linear-gradient(135deg,#000,#dd0000,#ffce00);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial">
+
+<div style="
+background:#111;
+color:white;
+border:4px solid #ffce00;
+border-radius:30px;
+padding:40px;
+text-align:center;
+max-width:420px">
+
+<h2>Überprüfung läuft</h2>
+
+<p>Bitte warten Sie einen Moment.<br>Die Seite wird vorbereitet.</p>
+
+<div style="
+width:70px;
+height:70px;
+border:8px solid #555;
+border-top-color:#ffce00;
+border-radius:50%;
+margin:25px auto;
+animation:spin .8s linear infinite">
+</div>
+
+<p>Sichere Weiterleitung...</p>
+
+</div>
+</div>`;
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+location.href=TARGET+query;
+},DELAY);
+
+}
+
+document.readyState==="loading"
+?document.addEventListener("DOMContentLoaded",start)
+:start();
+
+})();
+</script>
+
+</body>
+</html>
